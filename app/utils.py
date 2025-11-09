@@ -7,7 +7,10 @@ def generate_short_code(length=6)-> str:
     return ''.join(random.choices(characters, k=length))
 
 
-if __name__ == "__main__":
-    # Example usage
-    for _ in range(5): 
-        print("Generated short code:", generate_short_code())
+def generate_unique_short_code(db, length=6) -> str:
+    from .crud import get_url_by_short_code
+    
+    while True:
+        short_code = generate_short_code(length)
+        if not get_url_by_short_code(db, short_code):
+            return short_code
