@@ -11,7 +11,7 @@ class URLUpdate(BaseModel):
 class URLResponse(BaseModel):
     id: int
     url: str
-    short_code: str
+    short_url: str
     created_at: datetime
     updated_at: datetime
 
